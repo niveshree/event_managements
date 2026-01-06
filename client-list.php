@@ -123,24 +123,24 @@ try {
                                                 </div>
                                             </div>
                                             <div>
-                                                <h3 class="text-white mb-1">Client Management</h3>
-                                                <p class="text-white opacity-75 mb-0">Manage all your clients in one place</p>
+                                                <h3 class="text-white mb-1">Client Management List</h3>
+                                                <!-- <p class="text-white opacity-75 mb-0">Manage all your clients in one place</p> -->
                                             </div>
                                         </div>
-                                        <nav aria-label="breadcrumb">
+                                        <!-- <nav aria-label="breadcrumb">
                                             <ol class="breadcrumb breadcrumb-light">
                                                 <li class="breadcrumb-item">
                                                     <a href="index.php" class="text-white opacity-75">Dashboard</a>
                                                 </li>
                                                 <li class="breadcrumb-item active text-white">Clients</li>
                                             </ol>
-                                        </nav>
+                                        </nav> -->
                                     </div>
-                                    <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                                    <!-- <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
                                         <a href="add-client.php" class="btn btn-light btn-hover-lift shadow-sm">
                                             <i class="bx bx-plus me-2"></i>Add New Client
                                         </a>
-                                    </div>
+                                    </div> -->
                                 </div>
                             </div>
                         </div>
@@ -261,8 +261,8 @@ try {
                                                                                     <i class="bx bx-show me-2"></i>View
                                                                                 </a>
                                                                             </li>
-                                                                            <li>
-                                                                                <a class="dropdown-item" href="edit_client.php?id=<?php echo urlencode($client['id']); ?>">
+                                                                            <!-- <li>
+                                                                                <a class="dropdown-item" href="edit_client.php?id=<php echo urlencode($client['id']); ?>">
                                                                                     <i class="bx bx-edit me-2"></i>Edit
                                                                                 </a>
                                                                             </li>
@@ -270,11 +270,11 @@ try {
                                                                             <li>
                                                                                 <a class="dropdown-item text-danger delete-client" 
                                                                                    href="#" 
-                                                                                   data-id="<?php echo htmlspecialchars($client['id']); ?>"
-                                                                                   data-name="<?php echo htmlspecialchars($client['name'] ?? ''); ?>">
+                                                                                   data-id="<php echo htmlspecialchars($client['id']); ?>"
+                                                                                   data-name="<php echo htmlspecialchars($client['name'] ?? ''); ?>">
                                                                                     <i class="bx bx-trash me-2"></i>Delete
                                                                                 </a>
-                                                                            </li>
+                                                                            </li> -->
                                                                         </ul>
                                                                     </div>
                                                                 </div>
@@ -448,7 +448,7 @@ try {
                                                                         title="View Details">
                                                                         <i class="bx bx-show"></i>
                                                                     </a>
-                                                                    <a href="edit_client.php?id=<?php echo urlencode($client['id']); ?>"
+                                                                    <!-- <a href="edit_client.php?id=<?php echo urlencode($client['id']); ?>"
                                                                         class="btn btn-outline-warning"
                                                                         title="Edit">
                                                                         <i class="bx bx-edit"></i>
@@ -459,7 +459,7 @@ try {
                                                                             data-id="<?php echo htmlspecialchars($client['id']); ?>"
                                                                             data-name="<?php echo htmlspecialchars($client['name'] ?? ''); ?>">
                                                                         <i class="bx bx-trash"></i>
-                                                                    </button>
+                                                                    </button> -->
                                                                 </div>
                                                             </td>
                                                         </tr>

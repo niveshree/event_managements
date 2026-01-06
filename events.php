@@ -6,7 +6,10 @@ require_once './functions/client_crud.php';
 
 requireLogin();
 $eventCRUD  = new EventCRUD();
-$clientCRUD = new ClientCrud();// Handle delete action
+$clientCRUD = new ClientCrud();
+
+$eventCRUD->autoUpdateStatuses();
+
 if (isset($_GET['action']) && $_GET['action'] == 'delete' && isset($_GET['id'])) {
     $eventId = (int)$_GET['id'];
     
@@ -297,8 +300,8 @@ foreach ($events as $event) {
                                 <div class="card-body">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div>
-                                            <span class="text-muted mb-1 d-block">Ongoing</span>
-                                            <h3 class="mb-0"><?= $status_counts['ongoing'] ?></h3>
+                                            <span class="text-muted mb-1 d-block">Cancelled</span>
+                                            <h3 class="mb-0"><?= $status_counts['cancelled'] ?></h3>
                                         </div>
                                         <div class="avatar avatar-lg">
                                             <div class="avatar-initial bg-light-warning rounded">

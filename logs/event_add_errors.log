@@ -1,0 +1,1223 @@
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - POST Data received - Array
+(
+    [client_title] => Mr.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => test@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => diwali decration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [model] => celabration
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => pending
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpA7D0.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client picture file found
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client Title: Mr.
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client Name: tester
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Full Client Name: Mr. tester
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client Data prepared - Array
+(
+    [name] => Mr. tester
+    [title] => Mr.
+    [phone] => 9765985672
+    [email] => test@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Creating client...
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client creation result - Array
+(
+    [success] => 1
+    [id] => 2
+    [message] => Client created
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Client created successfully with ID: 2
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Event data to create - Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => diwali decration
+    [client_name] => Mr. tester
+    [client_id] => 2
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => test@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [description] => 
+    [model] => celabration
+    [image_url] => 
+    [location_url] => 
+    [status] => pending
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Creating event...
+[06-Jan-2026 06:23:43 Europe/Berlin] Event Data Received: Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => diwali decration
+    [client_name] => Mr. tester
+    [client_id] => 2
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => test@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [description] => 
+    [model] => celabration
+    [image_url] => 
+    [location_url] => 
+    [status] => pending
+)
+
+[06-Jan-2026 06:23:43 Europe/Berlin] 2026-01-06 06:23:43 - Exception caught: Unknown column 'client_id' in 'field list'
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\php5C5D.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client picture file found
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client Title: Mrs.
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client Name: tester
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Creating client...
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client creation result - Array
+(
+    [success] => 1
+    [id] => 4
+    [message] => Client created
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Client created successfully with ID: 4
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Event data to create - Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [client_name] => Mrs. tester
+    [client_id] => 4
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => tester@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [description] => 
+    [model] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Creating event...
+[06-Jan-2026 06:27:46 Europe/Berlin] Event Data Received: Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [client_name] => Mrs. tester
+    [client_id] => 4
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => tester@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [description] => 
+    [model] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:27:46 Europe/Berlin] 2026-01-06 06:27:46 - Exception caught: Unknown column 'client_id' in 'field list'
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpB055.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Client picture file found
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Client Title: Mrs.
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Client Name: tester
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Creating client...
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Client creation result - Array
+(
+    [success] => 
+    [message] => Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+)
+
+[06-Jan-2026 06:40:09 Europe/Berlin] 2026-01-06 06:40:09 - Exception caught: Failed to create client: Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpB690.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Client picture file found
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Client Title: Mrs.
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Client Name: tester
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Creating client...
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Client creation result - Array
+(
+    [success] => 
+    [message] => Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+)
+
+[06-Jan-2026 06:40:10 Europe/Berlin] 2026-01-06 06:40:10 - Exception caught: Failed to create client: Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpBBC1.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Client picture file found
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Client Title: Mrs.
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Client Name: tester
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Creating client...
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Client creation result - Array
+(
+    [success] => 
+    [message] => Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+)
+
+[06-Jan-2026 06:40:12 Europe/Berlin] 2026-01-06 06:40:12 - Exception caught: Failed to create client: Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpC259.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Client picture file found
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Client Title: Mrs.
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Client Name: tester
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Creating client...
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Client creation result - Array
+(
+    [success] => 
+    [message] => Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+)
+
+[06-Jan-2026 06:40:13 Europe/Berlin] 2026-01-06 06:40:13 - Exception caught: Failed to create client: Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => tester@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => celabration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\php4584.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Client picture file found
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Client Title: Mrs.
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Client Name: tester
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => tester@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Creating client...
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Client creation result - Array
+(
+    [success] => 
+    [message] => Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+)
+
+[06-Jan-2026 06:40:47 Europe/Berlin] 2026-01-06 06:40:47 - Exception caught: Failed to create client: Create failed: Duplicate entry 'tester@gmail.com' for key 'email'
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - POST Data received - Array
+(
+    [client_title] => Mrs.
+    [client_name] => tester
+    [client_phone] => 9765985672
+    [client_email] => test2@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-08
+    [event_name] => Birthday
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [model] => 
+    [description] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\php147E.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => 
+                )
+
+            [full_path] => Array
+                (
+                    [0] => 
+                )
+
+            [type] => Array
+                (
+                    [0] => 
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => 
+                )
+
+            [error] => Array
+                (
+                    [0] => 4
+                )
+
+            [size] => Array
+                (
+                    [0] => 0
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 
+            [full_path] => 
+            [type] => 
+            [tmp_name] => 
+            [error] => 4
+            [size] => 0
+        )
+
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client picture file found
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client Title: Mrs.
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client Name: tester
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Full Client Name: Mrs. tester
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client Data prepared - Array
+(
+    [name] => Mrs. tester
+    [title] => Mrs.
+    [phone] => 9765985672
+    [email] => test2@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Creating client...
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client creation result - Array
+(
+    [success] => 1
+    [id] => 14
+    [message] => Client created
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Client created successfully with ID: 14
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Event data to create - Array
+(
+    [event_date] => 2026-01-08
+    [event_name] => Birthday
+    [client_name] => Mrs. tester
+    [client_id] => 14
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => test2@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [description] => 
+    [model] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Creating event...
+[06-Jan-2026 06:41:40 Europe/Berlin] Event Data Received: Array
+(
+    [event_date] => 2026-01-08
+    [event_name] => Birthday
+    [client_name] => Mrs. tester
+    [client_id] => 14
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => test2@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => 
+    [description] => 
+    [model] => 
+    [image_url] => 
+    [location_url] => 
+    [status] => confirmed
+)
+
+[06-Jan-2026 06:41:40 Europe/Berlin] Has client_id column: YES
+[06-Jan-2026 06:41:40 Europe/Berlin] Client ID: 14
+[06-Jan-2026 06:41:40 Europe/Berlin] Event created successfully with ID: 2
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Event created successfully with ID: 2
+[06-Jan-2026 06:41:40 Europe/Berlin] 2026-01-06 06:41:40 - Redirecting to events.php...
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - === FORM SUBMISSION STARTED ===
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - POST Data received - Array
+(
+    [client_title] => Mr.
+    [client_name] => shekar
+    [client_phone] => 9765985672
+    [client_email] => shekar@gmail.com
+    [client_location] => 
+    [client_address] => velachery
+    [client_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [client_note] => 
+    [event_date] => 2026-01-07
+    [event_name] => pongal decration
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [model] => celabration
+    [description] => 
+    [image_url] => data:image/jpeg;base64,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
+    [location_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31110.221318018783!2d80.11295575!3d12.922006699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f14844aad0f%3A0xe16d3a66c4ce38d4!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767680838671!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [status] => confirmed
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - FILES Data received - Array
+(
+    [client_pic] => Array
+        (
+            [name] => profile.jpeg
+            [full_path] => profile.jpeg
+            [type] => image/jpeg
+            [tmp_name] => C:\xampp8.2\tmp\phpBF2E.tmp
+            [error] => 0
+            [size] => 7990
+        )
+
+    [client_file] => Array
+        (
+            [name] => 693e605453789_Print Barcode - asanchoconuts.pdf
+            [full_path] => 693e605453789_Print Barcode - asanchoconuts.pdf
+            [type] => application/pdf
+            [tmp_name] => C:\xampp8.2\tmp\phpBF2F.tmp
+            [error] => 0
+            [size] => 46443
+        )
+
+    [client_attachment] => Array
+        (
+            [name] => Array
+                (
+                    [0] => rent-grid-img-01.jpg
+                    [1] => rent-grid-img-02.jpg
+                    [2] => rent-grid-img-03.jpg
+                )
+
+            [full_path] => Array
+                (
+                    [0] => rent-grid-img-01.jpg
+                    [1] => rent-grid-img-02.jpg
+                    [2] => rent-grid-img-03.jpg
+                )
+
+            [type] => Array
+                (
+                    [0] => image/jpeg
+                    [1] => image/jpeg
+                    [2] => image/jpeg
+                )
+
+            [tmp_name] => Array
+                (
+                    [0] => C:\xampp8.2\tmp\phpBF3F.tmp
+                    [1] => C:\xampp8.2\tmp\phpBF40.tmp
+                    [2] => C:\xampp8.2\tmp\phpBF41.tmp
+                )
+
+            [error] => Array
+                (
+                    [0] => 0
+                    [1] => 0
+                    [2] => 0
+                )
+
+            [size] => Array
+                (
+                    [0] => 79540
+                    [1] => 125809
+                    [2] => 55823
+                )
+
+        )
+
+    [event_attachment] => Array
+        (
+            [name] => 693e605453789_Print Barcode - asanchoconuts.pdf
+            [full_path] => 693e605453789_Print Barcode - asanchoconuts.pdf
+            [type] => application/pdf
+            [tmp_name] => C:\xampp8.2\tmp\phpBF42.tmp
+            [error] => 0
+            [size] => 46443
+        )
+
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client picture file found
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client document file found
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client attachments found
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client Title: Mr.
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client Name: shekar
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Full Client Name: Mr. shekar
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client Data prepared - Array
+(
+    [name] => Mr. shekar
+    [title] => Mr.
+    [phone] => 9765985672
+    [email] => shekar@gmail.com
+    [address] => velachery
+    [location] => 
+    [url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525d9ff2065a3b%3A0x66435015604038cc!2sVelachery%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767676269101!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [note] => 
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Creating client...
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client creation result - Array
+(
+    [success] => 1
+    [id] => 1
+    [message] => Client created
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Client created successfully with ID: 1
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Processing event attachment...
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Event attachment uploaded: 695cab8080a15_693e605453789_Print Barcode - asanchoconuts.pdf
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Event data to create - Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => pongal decration
+    [client_name] => Mr. shekar
+    [client_id] => 1
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => shekar@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [description] => 
+    [model] => celabration
+    [image_url] => data:image/jpeg;base64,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
+    [location_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31110.221318018783!2d80.11295575!3d12.922006699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f14844aad0f%3A0xe16d3a66c4ce38d4!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767680838671!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [status] => confirmed
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Creating event...
+[06-Jan-2026 07:28:16 Europe/Berlin] Event Data Received: Array
+(
+    [event_date] => 2026-01-07
+    [event_name] => pongal decration
+    [client_name] => Mr. shekar
+    [client_id] => 1
+    [mobile] => 9765985672
+    [address] => velachery
+    [email] => shekar@gmail.com
+    [venu_address] => tambaram
+    [venu_contact] => 
+    [requirements] => sound
+    [description] => 
+    [model] => celabration
+    [image_url] => data:image/jpeg;base64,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
+    [location_url] => https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31110.221318018783!2d80.11295575!3d12.922006699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a525f14844aad0f%3A0xe16d3a66c4ce38d4!2sTambaram%2C%20Chennai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1767680838671!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade
+    [status] => confirmed
+)
+
+[06-Jan-2026 07:28:16 Europe/Berlin] Has client_id column: YES
+[06-Jan-2026 07:28:16 Europe/Berlin] Client ID: 1
+[06-Jan-2026 07:28:16 Europe/Berlin] Event created successfully with ID: 1
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Event created successfully with ID: 1
+[06-Jan-2026 07:28:16 Europe/Berlin] 2026-01-06 07:28:16 - Redirecting to events.php...

@@ -9,69 +9,306 @@ class EventCRUD
     {
         $this->conn = getDBConnection();
     }
-
-    // CREATE - Add new event
     public function createEvent($data, $file_name = null)
     {
-        $sql = "INSERT INTO events (
-            event_date,event_name, client_name, mobile, address, email, 
-            venu_address, venu_contact, requirements, description, 
-            model, image_url, location_url, status, attachment
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        // Debug: Check what data is being received
+        error_log("Event Data Received: " . print_r($data, true));
+        
+        // Check if client_id column exists
+        $hasClientId = $this->checkColumnExists('events', 'client_id');
+        
+        if ($hasClientId) {
+            $sql = "INSERT INTO events (
+                event_date, event_name, client_name, client_id, mobile, address, email, 
+                venu_address, venu_contact, requirements, description, 
+                model, image_url, location_url, status, attachment
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        } else {
+            // Fallback: Insert without client_id (for backward compatibility)
+            $sql = "INSERT INTO events (
+                event_date, event_name, client_name, mobile, address, email, 
+                venu_address, venu_contact, requirements, description, 
+                model, image_url, location_url, status, attachment
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        }
 
         $stmt = $this->conn->prepare($sql);
 
-        // Get values from data array
-        $event_date = $this->conn->real_escape_string($data['event_date'] ?? date('Y-m-d'));
-        $event_name = $this->conn->real_escape_string($data['event_name'] ?? '');
-        $client_name = $this->conn->real_escape_string($data['client_name'] ?? '');
-        $mobile = $this->conn->real_escape_string($data['mobile'] ?? '');
-        $address = $this->conn->real_escape_string($data['address'] ?? '');
-        $email = $this->conn->real_escape_string($data['email'] ?? '');
-        $venu_address = $this->conn->real_escape_string($data['venu_address'] ?? '');
-        $venu_contact = $this->conn->real_escape_string($data['venu_contact'] ?? '');
-        $requirements = $this->conn->real_escape_string($data['requirements'] ?? '');
-        $description = $this->conn->real_escape_string($data['description'] ?? '');
-        $model = $this->conn->real_escape_string($data['model'] ?? '');
-        $image_url = $this->conn->real_escape_string($data['image_url'] ?? '');
-        $location_url = $this->conn->real_escape_string($data['location_url'] ?? '');
-
-        $status = $this->conn->real_escape_string($data['status'] ?? 'pending');
-        $attachment = $file_name;
-
-        // print_r($event_date);
-        // die;
-
-        $stmt->bind_param(
-            "sssssssssssssss",
-            $event_date,
-            $event_name,
-            $client_name,
-            $mobile,
-            $address,
-            $email,
-            $venu_address,
-            $venu_contact,
-            $requirements,
-            $description,
-            $model,
-            $image_url,
-            $location_url,
-            $status,
-            $attachment
-        );
-
-        if ($stmt->execute()) {
-            return $this->conn->insert_id;
+        if (!$stmt) {
+            error_log("Prepare failed: " . $this->conn->error);
+            return false;
         }
 
-        return false;
+        // Get values from data array
+        $event_date = $data['event_date'] ?? date('Y-m-d');
+        $event_name = $data['event_name'] ?? '';
+        $client_name = $data['client_name'] ?? '';
+        $client_id = isset($data['client_id']) ? (int)$data['client_id'] : null;
+        $mobile = $data['mobile'] ?? '';
+        $address = $data['address'] ?? '';
+        $email = $data['email'] ?? '';
+        $venu_address = $data['venu_address'] ?? '';
+        $venu_contact = $data['venu_contact'] ?? '';
+        $requirements = $data['requirements'] ?? '';
+        $description = $data['description'] ?? '';
+        $model = $data['model'] ?? '';
+        $image_url = $data['image_url'] ?? '';
+        $location_url = $data['location_url'] ?? '';
+        $status = $data['status'] ?? 'pending';
+        $attachment = $file_name;
+
+        // Debug: Check the values
+        error_log("Has client_id column: " . ($hasClientId ? 'YES' : 'NO'));
+        error_log("Client ID: " . $client_id);
+
+        if ($hasClientId) {
+            // With client_id column
+            if ($client_id === null || $client_id === 0) {
+                $null = null;
+                $stmt->bind_param(
+                    "sssississsssssss",  // 16 type specifiers
+                    $event_date, $event_name, $client_name, $null, 
+                    $mobile, $address, $email, $venu_address, $venu_contact,
+                    $requirements, $description, $model, $image_url, 
+                    $location_url, $status, $attachment
+                );
+            } else {
+                $stmt->bind_param(
+                    "sssississsssssss",
+                    $event_date, $event_name, $client_name, $client_id,
+                    $mobile, $address, $email, $venu_address, $venu_contact,
+                    $requirements, $description, $model, $image_url, 
+                    $location_url, $status, $attachment
+                );
+            }
+        } else {
+            // Without client_id column
+            $stmt->bind_param(
+                "sssssssssssssss",  // 15 type specifiers
+                $event_date, $event_name, $client_name, 
+                $mobile, $address, $email, $venu_address, $venu_contact,
+                $requirements, $description, $model, $image_url, 
+                $location_url, $status, $attachment
+            );
+        }
+
+        if ($stmt->execute()) {
+            $eventId = $this->conn->insert_id;
+            error_log("Event created successfully with ID: " . $eventId);
+            return $eventId;
+        } else {
+            error_log("Execute failed: " . $stmt->error);
+            error_log("SQL Error: " . $this->conn->error);
+            return false;
+        }
     }
 
-    // READ - Get all events
+    // Helper method to check if column exists
+    private function checkColumnExists($table, $column)
+    {
+        $sql = "SHOW COLUMNS FROM $table LIKE '$column'";
+        $result = $this->conn->query($sql);
+        return $result && $result->num_rows > 0;
+    }
+
+    // CREATE - Simple method using SET syntax
+    public function createEventSimple($data, $file_name = null)
+    {
+        try {
+            // Check if client_id column exists
+            $hasClientId = $this->checkColumnExists('events', 'client_id');
+            
+            // Build SQL based on available columns
+            $sql = "INSERT INTO events SET ";
+            $fields = [];
+            $values = [];
+            
+            // Always include these fields
+            $alwaysFields = [
+                'event_date' => $data['event_date'] ?? date('Y-m-d'),
+                'event_name' => $data['event_name'] ?? '',
+                'client_name' => $data['client_name'] ?? '',
+                'mobile' => $data['mobile'] ?? '',
+                'address' => $data['address'] ?? '',
+                'email' => $data['email'] ?? '',
+                'venu_address' => $data['venu_address'] ?? '',
+                'venu_contact' => $data['venu_contact'] ?? '',
+                'requirements' => $data['requirements'] ?? '',
+                'description' => $data['description'] ?? '',
+                'model' => $data['model'] ?? '',
+                'image_url' => $data['image_url'] ?? '',
+                'location_url' => $data['location_url'] ?? '',
+                'status' => $data['status'] ?? 'pending'
+            ];
+            
+            foreach ($alwaysFields as $field => $value) {
+                $fields[] = "$field = ?";
+                $values[] = $value;
+            }
+            
+            // Add client_id only if column exists and value is provided
+            if ($hasClientId && isset($data['client_id']) && $data['client_id']) {
+                $fields[] = "client_id = ?";
+                $values[] = $data['client_id'];
+            }
+            
+            // Add attachment if exists
+            if ($file_name !== null) {
+                $fields[] = "attachment = ?";
+                $values[] = $file_name;
+            }
+            
+            // Add created_at
+            $fields[] = "created_at = NOW()";
+            
+            $sql .= implode(', ', $fields);
+            
+            error_log("SQL Query: " . $sql);
+            error_log("Values: " . print_r($values, true));
+            
+            $stmt = $this->conn->prepare($sql);
+            if (!$stmt) {
+                error_log("Prepare failed: " . $this->conn->error);
+                return false;
+            }
+            
+            // Bind parameters dynamically
+            if (!empty($values)) {
+                $types = str_repeat('s', count($values)); // All are strings for simplicity
+                $stmt->bind_param($types, ...$values);
+            }
+            
+            if ($stmt->execute()) {
+                $eventId = $this->conn->insert_id;
+                error_log("Event created successfully with ID: " . $eventId);
+                return $eventId;
+            } else {
+                error_log("Execute failed: " . $stmt->error);
+                return false;
+            }
+            
+        } catch (Exception $e) {
+            error_log("createEventSimple error: " . $e->getMessage());
+            return false;
+        }
+    }
+
+
+    // CREATE - Add new event in transaction (for combined form)
+    public function createEventInTransaction($data, $file_name = null)
+    {
+        try {
+            $sql = "INSERT INTO events (
+                event_date, event_name, client_name, client_id, mobile, address, email, 
+                venu_address, venu_contact, requirements, description, 
+                model, image_url, location_url, status, attachment, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+
+            $stmt = $this->conn->prepare($sql);
+
+            if (!$stmt) {
+                error_log("Prepare failed in transaction: " . $this->conn->error);
+                return false;
+            }
+
+            // Get values from data array
+            $event_date = $data['event_date'] ?? date('Y-m-d');
+            $event_name = $data['event_name'] ?? '';
+            $client_name = $data['client_name'] ?? '';
+            $client_id = isset($data['client_id']) ? (int)$data['client_id'] : null;
+            $mobile = $data['mobile'] ?? '';
+            $address = $data['address'] ?? '';
+            $email = $data['email'] ?? '';
+            $venu_address = $data['venu_address'] ?? '';
+            $venu_contact = $data['venu_contact'] ?? '';
+            $requirements = $data['requirements'] ?? '';
+            $description = $data['description'] ?? '';
+            $model = $data['model'] ?? '';
+            $image_url = $data['image_url'] ?? '';
+            $location_url = $data['location_url'] ?? '';
+            $status = $data['status'] ?? 'pending';
+            $attachment = $file_name;
+
+            // FIXED: Handle NULL client_id properly
+            if ($client_id === null || $client_id === 0) {
+                $null = null;
+                $stmt->bind_param(
+                    "sssississssssss",  // 15 type specifiers (attachment not included in this version)
+                    $event_date,
+                    $event_name,
+                    $client_name,
+                    $null,  // client_id as NULL
+                    $mobile,
+                    $address,
+                    $email,
+                    $venu_address,
+                    $venu_contact,
+                    $requirements,
+                    $description,
+                    $model,
+                    $image_url,
+                    $location_url,
+                    $status,
+                    $attachment
+                );
+            } else {
+                $stmt->bind_param(
+                    "sssississssssss",
+                    $event_date,
+                    $event_name,
+                    $client_name,
+                    $client_id,
+                    $mobile,
+                    $address,
+                    $email,
+                    $venu_address,
+                    $venu_contact,
+                    $requirements,
+                    $description,
+                    $model,
+                    $image_url,
+                    $location_url,
+                    $status,
+                    $attachment
+                );
+            }
+
+            if ($stmt->execute()) {
+                $eventId = $this->conn->insert_id;
+                $stmt->close();
+                return $eventId;
+            } else {
+                error_log("Execute failed: " . $stmt->error);
+                $stmt->close();
+                return false;
+            }
+        } catch (Exception $e) {
+            error_log("createEventInTransaction error: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // The rest of your class methods remain the same...
+    // READ - Get all events with client info
     public function getAllEvents() {
         try {
-            $sql = "SELECT e.* FROM events e ORDER BY e.event_date DESC";
+            // Check if client_id column exists
+            $hasClientId = $this->checkColumnExists('events', 'client_id');
+            
+            if ($hasClientId) {
+                $sql = "SELECT e.*, c.name as client_full_name, c.phone as client_phone, c.email as client_email 
+                        FROM events e 
+                        LEFT JOIN client c ON e.client_id = c.id 
+                        ORDER BY e.event_date DESC";
+            } else {
+                $sql = "SELECT e.*, 
+                        e.client_name as client_full_name, 
+                        e.mobile as client_phone, 
+                        e.email as client_email 
+                        FROM events e 
+                        ORDER BY e.event_date DESC";
+            }
+            
             $result = $this->conn->query($sql);
             
             $events = [];
@@ -85,19 +322,29 @@ class EventCRUD
             return [];
         }
     }
-    // public function getAllEvents($limit = 100, $offset = 0)
-    // {
-    //     $sql = "SELECT * FROM events ORDER BY created_at DESC LIMIT ? OFFSET ?";
-    //     $stmt = $this->conn->prepare($sql);
-    //     $stmt->bind_param("ii", $limit, $offset);
-    //     $stmt->execute();
-    //     return $stmt->get_result();
-    // }
 
-    // READ - Get single event by ID
+    // Fix other methods that use client_id
     public function getEventById($id)
     {
-        $sql = "SELECT * FROM events WHERE id = ?";
+        $hasClientId = $this->checkColumnExists('events', 'client_id');
+        
+        if ($hasClientId) {
+            $sql = "SELECT e.*, c.name as client_full_name, c.phone as client_phone, c.email as client_email, 
+                    c.address as client_address, c.location as client_location, c.url as client_url, 
+                    c.note as client_note, c.picture as client_picture, c.file as client_file
+                    FROM events e 
+                    LEFT JOIN client c ON e.client_id = c.id 
+                    WHERE e.id = ?";
+        } else {
+            $sql = "SELECT e.*, 
+                    e.client_name as client_full_name, 
+                    e.mobile as client_phone, 
+                    e.email as client_email,
+                    e.address as client_address
+                    FROM events e 
+                    WHERE e.id = ?";
+        }
+        
         $stmt = $this->conn->prepare($sql);
         $stmt->bind_param("i", $id);
         $stmt->execute();
@@ -105,12 +352,59 @@ class EventCRUD
         return $result->fetch_assoc();
     }
 
-    // UPDATE - Update event
+    // Test method to check table structure
+    public function getTableStructure()
+    {
+        $result = $this->conn->query("DESCRIBE events");
+        $columns = [];
+        while ($row = $result->fetch_assoc()) {
+            $columns[] = $row;
+        }
+        return $columns;
+    }
+
+    // Method to add missing columns to events table
+    public function fixTableStructure()
+    {
+        try {
+            // Check if client_id column exists
+            if (!$this->checkColumnExists('events', 'client_id')) {
+                $sql = "ALTER TABLE events ADD COLUMN client_id INT NULL";
+                if ($this->conn->query($sql)) {
+                    error_log("Added client_id column to events table");
+                    return true;
+                } else {
+                    error_log("Failed to add client_id column: " . $this->conn->error);
+                    return false;
+                }
+            }
+            
+            // Check for other important columns
+            $importantColumns = [
+                'created_at' => "ALTER TABLE events ADD COLUMN created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+                'updated_at' => "ALTER TABLE events ADD COLUMN updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+            ];
+            
+            foreach ($importantColumns as $column => $sql) {
+                if (!$this->checkColumnExists('events', $column)) {
+                    if (!$this->conn->query($sql)) {
+                        error_log("Failed to add $column column: " . $this->conn->error);
+                    }
+                }
+            }
+            
+            return true;
+        } catch (Exception $e) {
+            error_log("fixTableStructure error: " . $e->getMessage());
+            return false;
+        }
+    }
+
+    // UPDATE - Update event with client reference
     public function updateEvent($id, $data, $file_name = null) {
         try {
             // Debug log
             error_log("Updating event ID: $id");
-            error_log("Location URL in data: " . ($data['location_url'] ?? 'NOT SET'));
             
             // Start transaction
             $this->conn->begin_transaction();
@@ -122,7 +416,7 @@ class EventCRUD
             
             // Add all fields to update
             $fields = [
-                'event_date', 'event_name', 'client_name', 'mobile', 
+                'event_date', 'event_name', 'client_name', 'client_id', 'mobile', 
                 'address', 'email', 'venu_address', 'venu_contact',
                 'requirements', 'description', 'model', 'image_url',
                 'location_url', 'status'
@@ -132,7 +426,12 @@ class EventCRUD
                 if (isset($data[$field])) {
                     $updates[] = "$field = ?";
                     $params[] = $data[$field];
-                    $types .= 's';
+                    // Check if it's client_id (integer) or other field (string)
+                    if ($field === 'client_id') {
+                        $types .= 'i'; // integer
+                    } else {
+                        $types .= 's'; // string
+                    }
                 }
             }
             
@@ -227,7 +526,6 @@ class EventCRUD
         return false;
     }
 
-
     // Count total events
     public function countEvents()
     {
@@ -241,15 +539,18 @@ class EventCRUD
     {
         $search = "%" . $this->conn->real_escape_string($search_term) . "%";
 
-        $sql = "SELECT * FROM events 
-                WHERE event_name LIKE ? 
-                OR client_name LIKE ? 
-                OR mobile LIKE ? 
-                OR email LIKE ? 
-                ORDER BY created_at DESC";
+        $sql = "SELECT e.*, c.name as client_name 
+                FROM events e 
+                LEFT JOIN client c ON e.client_id = c.id
+                WHERE e.event_name LIKE ? 
+                OR e.client_name LIKE ? 
+                OR e.mobile LIKE ? 
+                OR e.email LIKE ? 
+                OR c.name LIKE ?
+                ORDER BY e.created_at DESC";
 
         $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("ssss", $search, $search, $search, $search);
+        $stmt->bind_param("sssss", $search, $search, $search, $search, $search);
         $stmt->execute();
         return $stmt->get_result();
     }
@@ -294,15 +595,11 @@ class EventCRUD
         return $colors[$type] ?? 'background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);';
     }
 
-    public function __destruct()
-    {
-        $this->conn->close();
-    }
-
     public function getEventsPaginated($limit, $offset, $month = null, $status = null) {
         try {
-            $sql = "SELECT e.* 
+            $sql = "SELECT e.*, c.name as client_full_name 
                     FROM events e 
+                    LEFT JOIN client c ON e.client_id = c.id
                     WHERE 1=1";
             
             $params = [];
@@ -318,8 +615,6 @@ class EventCRUD
             if (!empty($status)) {
                 if ($status == 'upcoming') {
                     $sql .= " AND e.event_date >= CURDATE() AND e.status != 'cancelled'";
-                    // Removed status IN check to allow all non-cancelled future events, or keep if strict
-                    // Let's keep it simple: Future and not cancelled
                 } else if ($status == 'completed' || $status == 'cancelled') {
                     $sql .= " AND e.status = ?";
                     $params[] = $status;
@@ -331,7 +626,6 @@ class EventCRUD
                 }
             }
             
-            // CHANGE THIS LINE: Order by event_date instead of created_at
             $sql .= " ORDER BY e.event_date DESC LIMIT ? OFFSET ?";
             $params[] = $limit;
             $params[] = $offset;
@@ -368,6 +662,7 @@ class EventCRUD
             return [];
         }
     }
+
     public function countFilteredEvents($month = null, $status = null) {
         try {
             $sql = "SELECT COUNT(*) as total FROM events e WHERE 1=1";
@@ -376,7 +671,6 @@ class EventCRUD
             
             // Add month filter if provided
             if (!empty($month)) {
-                // Month is in "04" format, convert to "2025-04"
                 $year = date('Y');
                 $monthFilter = $year . '-' . $month;
                 $sql .= " AND DATE_FORMAT(e.event_date, '%Y-%m') = ?";
@@ -386,8 +680,6 @@ class EventCRUD
             
             // Add status filter if provided
             if (!empty($status)) {
-                // Handle "upcoming" status which includes multiple statuses
-                // Handle "upcoming" status which includes multiple statuses
                 if ($status == 'upcoming') {
                     $sql .= " AND e.event_date >= CURDATE() AND e.status != 'cancelled'";
                 } else if ($status == 'completed' || $status == 'cancelled') {
@@ -395,7 +687,6 @@ class EventCRUD
                     $params[] = $status;
                     $types .= 's';
                 } else {
-                    // For other statuses like pending, confirmed, etc.
                     $sql .= " AND e.status = ?";
                     $params[] = $status;
                     $types .= 's';
@@ -429,12 +720,14 @@ class EventCRUD
             return 0;
         }
     }
+
     public function getUpcomingEventsPaginated($limit, $offset, $start, $end)
     {
-        $sql = "SELECT *
-                FROM events
-                WHERE event_date BETWEEN ? AND ?
-                ORDER BY event_date ASC
+        $sql = "SELECT e.*, c.name as client_full_name
+                FROM events e
+                LEFT JOIN client c ON e.client_id = c.id
+                WHERE e.event_date BETWEEN ? AND ?
+                ORDER BY e.event_date ASC
                 LIMIT ? OFFSET ?";
 
         $stmt = $this->conn->prepare($sql);
@@ -450,6 +743,7 @@ class EventCRUD
 
         return $events;
     }
+
     public function countUpcomingEvents($start, $end)
     {
         $sql = "SELECT COUNT(*) as total
@@ -466,4 +760,133 @@ class EventCRUD
         return $row['total'] ?? 0;
     }
 
+    public function __destruct()
+    {
+        $this->conn->close();
+    }
+
+    public function autoUpdateStatuses() {
+        $today = date('Y-m-d');
+        
+        try {
+            // Start transaction
+            $this->conn->begin_transaction();
+
+            // 1. Update pending events that are past their date to cancelled
+            $sql1 = "UPDATE events 
+                    SET status = 'cancelled', 
+                        updated_at = NOW() 
+                    WHERE status = 'pending' 
+                    AND DATE(event_date) < ?";
+            
+            $stmt1 = $this->conn->prepare($sql1);
+            $stmt1->bind_param("s", $today);
+            $stmt1->execute();
+            $pendingUpdated = $stmt1->affected_rows;
+            $stmt1->close();
+
+            // 2. Update pending events with today's date to cancelled (if you want)
+            $sql2 = "UPDATE events 
+                    SET status = 'cancelled', 
+                        updated_at = NOW() 
+                    WHERE status = 'pending' 
+                    AND DATE(event_date) = ?";
+            
+            $stmt2 = $this->conn->prepare($sql2);
+            $stmt2->bind_param("s", $today);
+            $stmt2->execute();
+            $todayPendingUpdated = $stmt2->affected_rows;
+            $stmt2->close();
+
+            // 3. Update confirmed events that are past their date to completed
+            $sql3 = "UPDATE events 
+                    SET status = 'completed', 
+                        updated_at = NOW() 
+                    WHERE status = 'confirmed' 
+                    AND DATE(event_date) < ?";
+            
+            $stmt3 = $this->conn->prepare($sql3);
+            $stmt3->bind_param("s", $today);
+            $stmt3->execute();
+            $confirmedUpdated = $stmt3->affected_rows;
+            $stmt3->close();
+
+            // 4. Update confirmed events with today's date to completed
+            $sql4 = "UPDATE events 
+                    SET status = 'completed', 
+                        updated_at = NOW() 
+                    WHERE status = 'confirmed' 
+                    AND DATE(event_date) = ?";
+            
+            $stmt4 = $this->conn->prepare($sql4);
+            $stmt4->bind_param("s", $today);
+            $stmt4->execute();
+            $todayConfirmedUpdated = $stmt4->affected_rows;
+            $stmt4->close();
+
+            // Commit transaction
+            $this->conn->commit();
+
+            error_log("Auto-updated statuses: Pending->Cancelled: {$pendingUpdated}, Today Pending->Cancelled: {$todayPendingUpdated}, Confirmed->Completed: {$confirmedUpdated}, Today Confirmed->Completed: {$todayConfirmedUpdated}");
+
+            return [
+                'success' => true,
+                'pending_to_cancelled' => $pendingUpdated + $todayPendingUpdated,
+                'confirmed_to_completed' => $confirmedUpdated + $todayConfirmedUpdated,
+                'timestamp' => date('Y-m-d H:i:s')
+            ];
+
+        } catch (Exception $e) {
+            $this->conn->rollback();
+            error_log("Auto update event statuses error: " . $e->getMessage());
+            return ['success' => false, 'error' => $e->getMessage()];
+        }
+    }
+
+    public function validateAndUpdateEventStatus($eventId = null) {
+        $today = date('Y-m-d');
+        
+        if ($eventId) {
+            // Validate single event
+            $sql = "SELECT id, status, event_date FROM events WHERE id = ?";
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $eventId);
+            $stmt->execute();
+            $result = $stmt->get_result();
+            $event = $result->fetch_assoc();
+            
+            if ($event) {
+                $newStatus = $this->getAutoStatus($event['status'], $event['event_date']);
+                
+                if ($newStatus && $newStatus !== $event['status']) {
+                    $updateSql = "UPDATE events SET status = ? WHERE id = ?";
+                    $updateStmt = $this->conn->prepare($updateSql);
+                    $updateStmt->bind_param("si", $newStatus, $eventId);
+                    $updateStmt->execute();
+                    $updateStmt->close();
+                    return $newStatus;
+                }
+            }
+            return false;
+        } else {
+            // Validate all events
+            return $this->autoUpdateStatuses();
+        }
+    }
+
+    private function getAutoStatus($currentStatus, $eventDate) {
+        $today = date('Y-m-d');
+        
+        if ($eventDate < $today) {
+            switch ($currentStatus) {
+                case 'pending':
+                    return 'cancelled';
+                case 'confirmed':
+                    return 'completed';
+                default:
+                    return null;
+            }
+        }
+        return null;
+    }
 }

@@ -1867,14 +1867,11 @@ function sanitize($data) {
                         <div class="d-block d-md-none mb-3 mobile-calendar-controls">
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <button style="background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);"
-                                        class="btn btn-primary w-100"
-                                        data-bs-toggle="offcanvas"
-                                        data-bs-target="#addEventSidebar">
-                                        <i class="icon-base ti tabler-plus icon-16px me-1"></i>
-                                        <span class="d-none d-sm-inline">Add Event</span>
-                                        <span class="d-inline d-sm-none">Add</span>
-                                    </button>
+                                    <a href="event-add.php"
+                                    class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+                                    style="background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);">
+                                        <i class="bx bx-plus me-1"></i>Add Event
+                                    </a>
                                 </div>
                                 <div class="col-6">
                                     <button class="btn btn-outline-primary w-100"
@@ -1893,15 +1890,14 @@ function sanitize($data) {
                                 <!-- Calendar Sidebar (Visible only on desktop) -->
                                 <div class="col-md-4 app-calendar-sidebar border-end d-none d-md-block">
                                     <div class="border-bottom p-4 my-sm-0 mb-3">
-                                        <button style="background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);"
-                                            class="btn btn-primary btn-toggle-sidebar w-100"
-                                            data-bs-toggle="offcanvas"
-                                            data-bs-target="#addEventSidebar"
-                                            aria-controls="addEventSidebar">
-                                            <i class="icon-base ti tabler-plus icon-16px me-2"></i>
-                                            <span class="align-middle">Add Event</span>
-                                        </button>
+                                        <a href="event-add.php"
+                                        class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+                                        style="background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);">
+                                            <i class="bx bx-plus me-1"></i>
+                                            <span class="d-none d-sm-inline">Add New Event</span>
+                                        </a>
                                     </div>
+
                                     <div class="px-3 pt-2">
                                         <!-- inline calendar (flatpicker) -->
                                         <div class="inline-calendar"></div>

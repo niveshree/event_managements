@@ -3,30 +3,41 @@ require_once './functions/auth.php';
 
 // If already logged in, redirect to dashboard
 if (isLoggedIn()) {
-  header("Location: index.php");
-  exit();
+    header("Location: index.php");
+    exit();
 }
-// createUsersTable();
+
 $error = '';
+$csrf_token = generateCSRFToken();
 
 // Process login form
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-
-  // print_r('k');
-  // die;
-  $username = trim($_POST['username']);
-  $password = $_POST['password'];
-
-  if (empty($username) || empty($password)) {
-    $error = "Please enter username and password";
-  } else {
-    if (login($username, $password)) {
-      header("Location: index.php");
-      exit();
+    // Validate CSRF token
+    if (!isset($_POST['csrf_token']) || !validateCSRFToken($_POST['csrf_token'])) {
+        $error = "Invalid security token. Please try again.";
     } else {
-      $error = "Invalid username or password";
+        $username = trim($_POST['username']);
+        $password = $_POST['password'];
+        
+        $login_result = login($username, $password);
+        
+        if ($login_result['success']) {
+            // STATUS UPDATE: Add this after successful login
+            require_once './functions/event_crud.php';
+            $eventCRUD = new EventCRUD();
+            $updateResult = $eventCRUD->autoUpdateStatuses();
+            
+            if ($updateResult['success']) {
+                error_log("Event statuses updated on login: " . 
+                    "Pending→Cancelled: " . $updateResult['pending_to_cancelled'] . ", " .
+                    "Confirmed→Completed: " . $updateResult['confirmed_to_completed']);
+            }
+            
+            redirectAfterLogin();
+        } else {
+            $error = $login_result['error'];
+        }
     }
-  }
 }
 ?>
 <!doctype html>
@@ -104,7 +115,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             <h4 class="mb-1">Welcome to Admin! 👋</h4>
             <p class="mb-6">Please sign-in to your account...</p>
 
-            <form id="formAuthentication" class="mb-4" action="<?php echo $_SERVER['PHP_SELF']; ?>" method="POST">
+            <!-- Display error message if any -->
+            <?php if (!empty($error)): ?>
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+              <i class="bx bx-error-circle me-2"></i>
+              <?php echo htmlspecialchars($error); ?>
+              <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            <?php endif; ?>
+
+            <form id="formAuthentication" class="mb-4" action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="POST">
+              <!-- CSRF Token -->
+              <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($csrf_token); ?>">
+              
               <div class="mb-6 form-control-validation">
                 <label for="email" class="form-label">Email or Username</label>
                 <input
@@ -113,7 +136,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                   id="email"
                   name="username"
                   placeholder="Enter your email or username"
+                  value="<?php echo isset($_POST['username']) ? htmlspecialchars($_POST['username']) : ''; ?>"
+                  required
                   autofocus />
+                <div class="invalid-feedback">Please enter your username or email</div>
               </div>
               <div class="mb-6 form-password-toggle form-control-validation">
                 <label class="form-label" for="password">Password</label>
@@ -124,14 +150,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     class="form-control"
                     name="password"
                     placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                    aria-describedby="password" />
-                  <span class="input-group-text cursor-pointer"><i class="icon-base ti tabler-eye-off"></i></span>
+                    aria-describedby="password"
+                    required />
+                  <span class="input-group-text cursor-pointer" id="togglePassword">
+                    <i class="icon-base ti tabler-eye-off"></i>
+                  </span>
                 </div>
+                <div class="invalid-feedback">Please enter your password</div>
               </div>
               <div class="my-8">
                 <div class="d-flex justify-content-between">
                   <div class="form-check mb-0 ms-2">
-                    <input class="form-check-input" type="checkbox" id="remember-me" />
+                    <input class="form-check-input" type="checkbox" id="remember-me" name="remember" />
                     <label class="form-check-label" for="remember-me"> Remember Me </label>
                   </div>
                   <a href="auth-forgot-password-basic.html">
@@ -144,11 +174,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
               </div>
             </form>
 
-            <p class="text-center">
-              <b>User: admin@example.com</b><br>
-              <b>password: admin123</span>
-             
-            </p>
           </div>
         </div>
         <!-- /Login -->
@@ -173,6 +198,40 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   <script src="./assets/js/main.js"></script>
   <!-- Page JS -->
   <script src="./assets/js/pages-auth.js"></script>
+  
+  <script>
+    // Toggle password visibility
+    document.getElementById('togglePassword').addEventListener('click', function() {
+      const passwordInput = document.getElementById('password');
+      const icon = this.querySelector('i');
+      
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.classList.remove('tabler-eye-off');
+        icon.classList.add('tabler-eye');
+      } else {
+        passwordInput.type = 'password';
+        icon.classList.remove('tabler-eye');
+        icon.classList.add('tabler-eye-off');
+      }
+    });
+    
+    // Form validation
+    (function () {
+      'use strict'
+      var forms = document.querySelectorAll('.needs-validation')
+      Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+          form.addEventListener('submit', function (event) {
+            if (!form.checkValidity()) {
+              event.preventDefault()
+              event.stopPropagation()
+            }
+            form.classList.add('was-validated')
+          }, false)
+        })
+    })()
+  </script>
 </body>
 
 </html>

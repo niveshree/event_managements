@@ -442,57 +442,105 @@ $share_link = generateShareLink($client_id);
         return shareLink;
     }
 
-    // Share client via WhatsApp
+    // Share client via WhatsApp - UPDATED VERSION
     function shareClientViaWhatsApp() {
         try {
-            // Format location for directions
+            // Extract location and create directions URL
             let locationText = '';
             let directionsUrl = '';
             
-            if (clientData.url) {
-                if (clientData.url.includes('@')) {
-                    // Extract coordinates from Google Maps URL
-                    const coordMatch = clientData.url.match(/@(-?\d+\.\d+),(-?\d+\.\d+)/);
-                    if (coordMatch) {
-                        directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${coordMatch[1]},${coordMatch[2]}`;
+            // Check if client has location URL stored
+            if (clientData.url && clientData.url.includes('www.google.com/maps/embed')) {
+                // This is an embed URL - extract coordinates
+                const url = clientData.url;
+                
+                // Extract latitude and longitude from embed URL
+                // Pattern: !2d80.21977195!3d12.979113899999998
+                const lonMatch = url.match(/!2d([-+]?\d+\.\d+)/);
+                const latMatch = url.match(/!3d([-+]?\d+\.\d+)/);
+                
+                if (latMatch && lonMatch) {
+                    const lat = latMatch[1];
+                    const lon = lonMatch[1];
+                    directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`;
+                    locationText = `📍 *Location Coordinates:* ${lat}, ${lon}\n🗺️ *Directions:* ${directionsUrl}\n`;
+                } else {
+                    // Try to extract place name if coordinates not found
+                    const placeMatch = url.match(/!1s([^!]+)/);
+                    if (placeMatch) {
+                        const placeName = decodeURIComponent(placeMatch[1].replace(/\+/g, ' '));
+                        directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(placeName)}`;
+                        locationText = `📍 *Location:* ${placeName}\n🗺️ *Directions:* ${directionsUrl}\n`;
                     }
-                } else if (clientData.location) {
-                    directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clientData.location)}`;
                 }
             } else if (clientData.location) {
+                // Use the location text if available
                 directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(clientData.location)}`;
+                locationText = `📍 *Location:* ${clientData.location}\n🗺️ *Directions:* ${directionsUrl}\n`;
             }
             
-            if (clientData.location) {
-                locationText = `*Location:* ${clientData.location}\n`;
-                if (directionsUrl) {
-                    locationText += `*Directions:* ${directionsUrl}\n`;
+            // Get Google Maps share URL if available
+            let mapsShareUrl = '';
+            if (clientData.url) {
+                // Check if it's a shareable Google Maps URL
+                if (clientData.url.includes('goo.gl/maps') || 
+                    clientData.url.includes('maps.app.goo.gl') ||
+                    clientData.url.includes('google.com/maps/place')) {
+                    mapsShareUrl = clientData.url;
                 }
             }
             
-            // Create rich WhatsApp message with document preview
-            const shareText = `*CLIENT PROFILE DOCUMENT*\n\n` +
-                            `*Name:* ${clientData.name}\n` +
-                            `*Email:* ${clientData.email || 'Not provided'}\n` +
-                            `*Phone:* ${clientData.phone || 'Not provided'}\n` +
-                            (clientData.address ? `*Address:* ${clientData.address}\n` : '') +
-                            locationText +
-                            `*Status:* ${clientData.status || 'Active'}\n` +
-                            `*Member Since:* ${new Date(clientData.created_at).toLocaleDateString()}\n\n` +
-                            (clientData.note ? `*Notes:*\n${clientData.note.substring(0, 150)}...\n\n` : '');
+            // Create WhatsApp message with location
+            let shareText = `*📋 CLIENT PROFILE DOCUMENT*\n\n`;
+            shareText += `*👤 Name:* ${clientData.name}\n`;
+            shareText += `*📧 Email:* ${clientData.email || 'Not provided'}\n`;
+            shareText += `*📱 Phone:* ${clientData.phone || 'Not provided'}\n`;
             
+            if (clientData.address) {
+                shareText += `*🏠 Address:* ${clientData.address}\n`;
+            }
+            
+            // Add location section
+            if (locationText) {
+                shareText += `\n${locationText}`;
+            }
+            
+            // Add maps share link if available
+            if (mapsShareUrl) {
+                shareText += `*🔗 Map Link:* ${mapsShareUrl}\n`;
+            }
+            
+            shareText += `\n*📊 Status:* ${clientData.status || 'Active'}\n`;
+            shareText += `*📅 Member Since:* ${new Date(clientData.created_at).toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            })}\n`;
+            
+            if (clientData.note && clientData.note.trim()) {
+                shareText += `\n*📝 Notes:*\n${clientData.note.substring(0, 150)}${clientData.note.length > 150 ? '...' : ''}\n`;
+            }
+            
+            // Encode for WhatsApp
             const encodedText = encodeURIComponent(shareText);
+            
+            // Open WhatsApp with the message
             window.open(`https://wa.me/?text=${encodedText}`, '_blank', 'noopener,noreferrer');
             
             // Show toast message
-            showToast('Opening WhatsApp with document preview...', 'info');
+            showToast('Opening WhatsApp with location details...', 'info');
             
         } catch (error) {
             console.error('WhatsApp share error:', error);
             showToast('Error sharing via WhatsApp', 'error');
             
-            // Fallback to simple share
-            const fallbackText = `Client Profile: ${clientData.name}\n\nView complete details: ${shareLink}`;
+            // Fallback to simple share with basic location
+            const fallbackText = `Client Profile: ${clientData.name}\n\n`;
+            if (clientData.location) {
+                fallbackText += `Location: ${clientData.location}\n\n`;
+            }
+            fallbackText += `View complete details: ${shareLink}`;
+            
             const encodedText = encodeURIComponent(fallbackText);
             window.open(`https://wa.me/?text=${encodedText}`, '_blank', 'noopener,noreferrer');
         }
@@ -1175,7 +1223,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
                     <!-- Floating Action Buttons -->
                     <div class="action-buttons">
-                        <a href="edit_client.php?id=<?php echo $client_id; ?>" 
+                        <a href="edit_event.php?id=<?php echo $client_id; ?>" 
                            class="action-btn btn-edit" 
                            title="Edit Client">
                             <i class="bi bi-pencil"></i>

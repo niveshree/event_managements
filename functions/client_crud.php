@@ -11,7 +11,82 @@ class ClientCrud
         $this->conn = getDBConnection();
     }
 
-    // SIMPLE UPDATE METHOD - FIXED VERSION
+    // CREATE - Create client in transaction (for combined form)
+    public function createClientSimpleInTransaction($data, $files = [])
+    {
+        try {
+            // Prepare insert data
+            $insertData = [
+                'name' => $data['name'] ?? '',
+                'email' => $data['email'] ?? '',
+                'phone' => $data['phone'] ?? '',
+                'note' => $data['note'] ?? '',
+                'address' => $data['address'] ?? '',
+                'url' => $data['url'] ?? '',
+                'location' => $data['location'] ?? '',
+                'picture' => null,
+                'file' => null
+            ];
+
+            // Handle profile picture upload
+            if (!empty($files['pic']['name'])) {
+                $picResult = $this->handleFileUploadSimple($files['pic'], 'pictures');
+                if ($picResult['success']) {
+                    $insertData['picture'] = $picResult['file_path'];
+                }
+            }
+
+            // Handle document file upload
+            if (!empty($files['file']['name'])) {
+                $fileResult = $this->handleFileUploadSimple($files['file'], 'files');
+                if ($fileResult['success']) {
+                    $insertData['file'] = $fileResult['file_path'];
+                }
+            }
+
+            // Insert into database
+            $sql = "INSERT INTO client (name, email, phone, note, address, url, location, picture, file, created_at) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param(
+                "sssssssss",
+                $insertData['name'],
+                $insertData['email'],
+                $insertData['phone'],
+                $insertData['note'],
+                $insertData['address'],
+                $insertData['url'],
+                $insertData['location'],
+                $insertData['picture'],
+                $insertData['file']
+            );
+
+            if ($stmt->execute()) {
+                $clientId = $this->conn->insert_id;
+                $stmt->close();
+
+                // Handle multiple attachments
+                if (!empty($files['attachment']['name'][0])) {
+                    $attachmentsResult = $this->handleMultipleAttachmentsSimple($files['attachment']);
+                    if ($attachmentsResult['success']) {
+                        $this->saveAttachmentsSimple($clientId, $attachmentsResult['files']);
+                    }
+                }
+
+                return $clientId;
+            } else {
+                $error = $stmt->error;
+                $stmt->close();
+                throw new Exception("Failed to create client: " . $error);
+            }
+        } catch (Exception $e) {
+            error_log("createClientSimpleInTransaction error: " . $e->getMessage());
+            throw $e;
+        }
+    }
+
+    // UPDATE - Simple update method
     public function updateClientSimple($id, $data, $files = [])
     {
         try {
@@ -87,7 +162,7 @@ class ClientCrud
                 return $updateResult;
             }
 
-            // Save attachments
+            // Save new attachments
             if (!empty($attachments)) {
                 $this->saveAttachmentsSimple($id, $attachments);
             }
@@ -102,7 +177,7 @@ class ClientCrud
         }
     }
 
-    // SIMPLE UPDATE CLIENT BASIC - FIXED
+    // UPDATE - Update client basic information
     public function updateClientBasic($id, $data)
     {
         try {
@@ -118,7 +193,8 @@ class ClientCrud
             $types = '';
 
             // Check each field and add if changed
-            $fields = ['name', 'email', 'phone', 'note', 'address', 'url', 'location'];
+            // Make sure 'title' is included in this array
+            $fields = ['name', 'title', 'email', 'phone', 'note', 'address', 'url', 'location'];
             
             foreach ($fields as $field) {
                 if (isset($data[$field]) && $data[$field] != $existing[$field]) {
@@ -182,7 +258,7 @@ class ClientCrud
         }
     }
 
-    // UPDATED: Accept $file array directly
+    // Handle file upload
     private function handleFileUploadSimple($file, $type = 'pictures')
     {
         if ($file['error'] !== UPLOAD_ERR_OK) {
@@ -233,7 +309,7 @@ class ClientCrud
         return ['success' => false, 'message' => 'Failed to save file'];
     }
 
-    // UPDATED: Accept $files array directly
+    // Handle multiple attachments
     private function handleMultipleAttachmentsSimple($files)
     {
         $uploadedFiles = [];
@@ -261,6 +337,7 @@ class ClientCrud
         return ['success' => !empty($uploadedFiles), 'files' => $uploadedFiles];
     }
 
+    // Save attachments to database
     private function saveAttachmentsSimple($clientId, $attachments)
     {
         foreach ($attachments as $attachment) {
@@ -274,21 +351,7 @@ class ClientCrud
         }
     }
 
-    public function getAttachmentsByUserId($id)
-    {
-        $sql = "SELECT * FROM client_attachments WHERE user_id = ?";
-        $stmt = $this->conn->prepare($sql);
-        $stmt->bind_param("i", $id);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        $attachments = [];
-        while ($row = $result->fetch_assoc()) {
-            $attachments[] = $row;
-        }
-        $stmt->close();
-        return $attachments;
-    }
-    
+    // READ - Get client by ID
     public function getClientByIdSimple($id)
     {
         $sql = "SELECT * FROM client WHERE id = ?";
@@ -301,7 +364,7 @@ class ClientCrud
         return $client;
     }
 
-    // SIMPLE GET ALL CLIENTS
+    // READ - Get all clients
     public function getAllClientsSimple()
     {
         $sql = "SELECT * FROM client ORDER BY created_at DESC";
@@ -313,12 +376,12 @@ class ClientCrud
         return $clients;
     }
 
-    // SIMPLE CREATE CLIENT
-    public function createClientSimple($data, $files = [])
+   public function createClientSimple($data, $files = [])
     {
         try {
             $insertData = [
                 'name' => $data['name'] ?? '',
+                'title' => $data['title'] ?? '',
                 'email' => $data['email'] ?? '',
                 'phone' => $data['phone'] ?? '',
                 'note' => $data['note'] ?? '',
@@ -345,22 +408,28 @@ class ClientCrud
                 }
             }
 
-            // Insert into database
-            $sql = "INSERT INTO client (name, email, phone, note, address, url, location, picture, file, created_at) 
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
+            // Insert into database - 10 placeholders
+            $sql = "INSERT INTO client (name, title, email, phone, note, address, url, location, picture, file, created_at) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NOW())";
 
             $stmt = $this->conn->prepare($sql);
+            if (!$stmt) {
+                return ['success' => false, 'message' => 'Prepare failed: ' . $this->conn->error];
+            }
+
+            // CORRECTED: 10 parameters need 10 type specifiers
             $stmt->bind_param(
-                "sssssssss",
-                $insertData['name'],
-                $insertData['email'],
-                $insertData['phone'],
-                $insertData['note'],
-                $insertData['address'],
-                $insertData['url'],
-                $insertData['location'],
-                $insertData['picture'],
-                $insertData['file']
+                "ssssssssss",  // 10 's' characters
+                $insertData['name'],      // 1
+                $insertData['title'],     // 2
+                $insertData['email'],     // 3
+                $insertData['phone'],     // 4
+                $insertData['note'],      // 5
+                $insertData['address'],   // 6
+                $insertData['url'],       // 7
+                $insertData['location'],  // 8
+                $insertData['picture'],   // 9
+                $insertData['file']       // 10
             );
 
             if ($stmt->execute()) {
@@ -385,25 +454,22 @@ class ClientCrud
             return ['success' => false, 'message' => 'Create failed: ' . $e->getMessage()];
         }
     }
-
-    // SIMPLE DELETE CLIENT
+    
     public function deleteClientSimple($id)
     {
         try {
-            // Get client first to delete files
+          
             $client = $this->getClientByIdSimple($id);
             if ($client) {
-                // Delete picture if exists
+                
                 if (!empty($client['picture']) && file_exists($client['picture'])) {
                     @unlink($client['picture']);
                 }
                 
-                // Delete file if exists
                 if (!empty($client['file']) && file_exists($client['file'])) {
                     @unlink($client['file']);
                 }
                 
-                // Delete attachments
                 $attachments = $this->getAttachmentsByUserId($id);
                 foreach ($attachments as $attachment) {
                     if (file_exists($attachment['file_path'])) {
@@ -411,14 +477,12 @@ class ClientCrud
                     }
                 }
                 
-                // Delete attachment records
                 $deleteAttachments = $this->conn->prepare("DELETE FROM client_attachments WHERE user_id = ?");
                 $deleteAttachments->bind_param("i", $id);
                 $deleteAttachments->execute();
                 $deleteAttachments->close();
             }
 
-            // Delete client
             $sql = "DELETE FROM client WHERE id = ?";
             $stmt = $this->conn->prepare($sql);
             $stmt->bind_param("i", $id);
@@ -436,14 +500,23 @@ class ClientCrud
         }
     }
 
-    public function __destruct()
+    // READ - Get attachments by user ID
+    public function getAttachmentsByUserId($id)
     {
-        if ($this->conn) {
-            $this->conn->close();
+        $sql = "SELECT * FROM client_attachments WHERE user_id = ?";
+        $stmt = $this->conn->prepare($sql);
+        $stmt->bind_param("i", $id);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        $attachments = [];
+        while ($row = $result->fetch_assoc()) {
+            $attachments[] = $row;
         }
+        $stmt->close();
+        return $attachments;
     }
 
-    // In ClientCrud class, add this method:
+    // READ - Get clients paginated
     public function getClientsPaginated($limit, $offset)
     {
         try {
@@ -471,33 +544,28 @@ class ClientCrud
             return [];
         }
     }
-     public function countClients()
+
+    // COUNT - Count total clients
+    public function countClients()
     {
         $result = $this->conn->query("SELECT COUNT(*) as total FROM client");
         $row = $result->fetch_assoc();
         return $row['total'];
     }
 
-    /**
- * Count clients created this month
- */
+    // COUNT - Count clients this month
     public function countClientsThisMonth()
     {
-        try {
-            $currentMonth = date('Y-m');
-            $stmt = $this->conn->prepare("
-                SELECT COUNT(*) as count 
-                FROM client 
-                WHERE DATE_FORMAT(created_at, '%Y-%m') = :currentMonth
-            ");
-            $stmt->execute(['currentMonth' => $currentMonth]);
-            $result = $stmt->fetch(PDO::FETCH_ASSOC);
-            return $result['count'] ?? 0;
-        } catch (Exception $e) {
-            error_log("Error counting clients this month: " . $e->getMessage());
-            return 0;
-        }
+        $sql = "SELECT COUNT(*) as total FROM client WHERE MONTH(created_at) = MONTH(CURRENT_DATE()) AND YEAR(created_at) = YEAR(CURRENT_DATE())";
+        $result = $this->conn->query($sql);
+        $row = $result->fetch_assoc();
+        return $row['total'] ?? 0;
     }
 
-   
+    public function __destruct()
+    {
+        if ($this->conn) {
+            $this->conn->close();
+        }
+    }
 }

@@ -29,8 +29,12 @@ function createUsersTable()
         email VARCHAR(100) UNIQUE NOT NULL,
         password VARCHAR(255) NOT NULL,
         full_name VARCHAR(100),
-        role ENUM('admin', 'user') DEFAULT 'user',
+        role ENUM('admin', 'user', 'manager') DEFAULT 'user',
         status ENUM('active', 'inactive') DEFAULT 'active',
+        is_active TINYINT(1) DEFAULT 1,
+        login_attempts INT DEFAULT 0,
+        last_login DATETIME NULL,
+        last_failed_login DATETIME NULL,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     )";
@@ -50,30 +54,9 @@ function createUsersTable()
     $conn->close();
 }
 
-function generateCSRFToken()
-{
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
+// REMOVED DUPLICATE CSRF FUNCTIONS FROM HERE
 
-    if (empty($_SESSION['csrf_token'])) {
-        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-    }
-
-    return $_SESSION['csrf_token'];
-}
-
-// Validate CSRF token
-function validateCSRFToken($token)
-{
-    if (session_status() === PHP_SESSION_NONE) {
-        session_start();
-    }
-
-    return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
-}
-
-// Rate limiting function
+// Rate limiting function (optional - can be removed or kept)
 function checkRateLimit($identifier, $maxRequests = 10, $timeWindow = 60)
 {
     $cacheDir = './cache/rate_limit/';

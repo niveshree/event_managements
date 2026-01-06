@@ -20,6 +20,70 @@ if (!$client) {
     exit();
 }
 
+// NEW FUNCTIONS - MUST BE PLACED HERE, BEFORE HTML OUTPUT
+function extractCoordinatesFromEmbedUrl($embedUrl) {
+    // Pattern to extract coordinates from embed URL
+    // Example: !1m18!1m12!1m3!1d31103.091590235374!2d80.21977195!3d12.979113899999998
+    // The coordinates are after !2d (longitude) and !3d (latitude)
+    if (preg_match('/!2d([-+]?\d+\.\d+)!3d([-+]?\d+\.\d+)/', $embedUrl, $matches)) {
+        return [
+            'latitude' => $matches[2],  // After !3d
+            'longitude' => $matches[1], // After !2d
+            'success' => true
+        ];
+    }
+    
+    // Alternative pattern for different embed URL format
+    if (preg_match('/!3d([-+]?\d+\.\d+)!4d([-+]?\d+\.\d+)/', $embedUrl, $matches)) {
+        return [
+            'latitude' => $matches[1],  // After !3d
+            'longitude' => $matches[2], // After !4d
+            'success' => true
+        ];
+    }
+    
+    // Try to extract place name from URL
+    if (preg_match('/1s([^!]+)/', $embedUrl, $matches)) {
+        $place = urldecode($matches[1]);
+        return [
+            'place' => $place,
+            'success' => true,
+            'type' => 'place'
+        ];
+    }
+    
+    return ['success' => false];
+}
+
+function getDirectionsUrl($embedUrl, $address = '') {
+    // First try to extract coordinates from embed URL
+    $locationData = extractCoordinatesFromEmbedUrl($embedUrl);
+    
+    if ($locationData['success']) {
+        // If we have coordinates
+        if (isset($locationData['latitude']) && isset($locationData['longitude'])) {
+            $lat = $locationData['latitude'];
+            $lng = $locationData['longitude'];
+            return "https://www.google.com/maps/dir/?api=1&destination={$lat},{$lng}";
+        }
+        
+        // If we have a place name
+        if (isset($locationData['place'])) {
+            return "https://www.google.com/maps/dir/?api=1&destination=" . urlencode($locationData['place']);
+        }
+    }
+    
+    // Fallback to address
+    if (!empty($address)) {
+        return "https://www.google.com/maps/dir/?api=1&destination=" . urlencode($address);
+    }
+    
+    // Final fallback: try to clean the URL
+    $cleanUrl = str_replace(['/embed/', '!1m18!1m12!'], '', $embedUrl);
+    $cleanUrl = preg_replace('/!.*/', '', $cleanUrl);
+    return $cleanUrl;
+}
+
 // Get client attachments
 $attachments_result = $clientCrud->getAttachmentsByUserId($client_id);
 $attachments = [];
@@ -56,6 +120,7 @@ function getBase64Image($file_path) {
     return null;
 }
 
+// ... rest of your existing PHP code (getClientPicture, separateAttachments, etc.)
 // Get client picture
 $client_picture_data = null;
 if (!empty($client['picture'])) {
@@ -96,6 +161,17 @@ header('Expires: 0');
 
 // Get base URL for CSS resources
 $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : "http") . "://$_SERVER[HTTP_HOST]";
+
+// Extract location data for later use in HTML
+$locationData = [];
+$directions_url = '';
+$extractedLocation = [];
+
+if (!empty($client['url'])) {
+    $locationData = extractCoordinatesFromEmbedUrl($client['url']);
+    $directions_url = getDirectionsUrl($client['url'], $client['location'] ?? '');
+    $extractedLocation = extractCoordinatesFromEmbedUrl($client['url']);
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -694,10 +770,8 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                 </div>
             </div>
         </div>
-        
-        <!-- Content -->
         <div class="document-content">
-            <!-- Personal Information -->
+            <!-- Personal Information, Contact Information, Gallery sections remain the same -->
             <div class="section">
                 <div class="section-header">
                     <div class="section-icon">
@@ -835,7 +909,6 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                 </div>
             </div>
             <?php endif; ?>
-            
             <!-- File Attachments -->
             <?php if (!empty($file_attachments)): ?>
             <div class="section">
@@ -881,8 +954,7 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                 </div>
             </div>
             <?php endif; ?>
-            
-            <!-- Location & Directions -->
+            <!-- Location & Directions - SIMPLIFIED VERSION -->
             <?php if (!empty($client['url'])): ?>
             <div class="section">
                 <div class="section-header">
@@ -898,24 +970,34 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                             <i class="bi bi-geo-alt-fill"></i>
                         </div>
                         <h3 class="location-title">Navigate to Client Location</h3>
+                        
+                        <!-- Show extracted coordinates -->
+                        <?php if (!empty($locationData) && $locationData['success']): ?>
+                        <div style="margin-bottom: 20px; padding: 15px; background: rgba(255,255,255,0.1); border-radius: 10px; border-left: 4px solid #43e97b;">
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="bi bi-check-circle" style="color: #43e97b; font-size: 20px;"></i>
+                                <div>
+                                    <div style="font-weight: 600; color: white; font-size: 16px;">Coordinates extracted successfully</div>
+                                    <?php if (isset($locationData['latitude'])): ?>
+                                    <div style="font-size: 14px; opacity: 0.9;">
+                                        Latitude: <?php echo $locationData['latitude']; ?><br>
+                                        Longitude: <?php echo $locationData['longitude']; ?>
+                                    </div>
+                                    <?php elseif (isset($locationData['place'])): ?>
+                                    <div style="font-size: 14px; opacity: 0.9;">
+                                        Place: <?php echo htmlspecialchars($locationData['place']); ?>
+                                    </div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php endif; ?>
+                        
                         <p class="location-desc">
-                            Click below to get directions in Google Maps
+                            Click the button below to get directions in Google Maps
                         </p>
                         
-                        <?php
-                        function getDirectionsUrl($url, $address = '') {
-                            if (preg_match('/@(-?\d+\.\d+),(-?\d+\.\d+)/', $url, $matches)) {
-                                return "https://www.google.com/maps/dir/?api=1&destination={$matches[1]},{$matches[2]}";
-                            }
-                            if (!empty($address)) {
-                                return "https://www.google.com/maps/dir/?api=1&destination=" . urlencode($address);
-                            }
-                            return str_replace(['/place/', '/search/'], '/dir/', $url);
-                        }
-                        
-                        $directions_url = getDirectionsUrl($client['url'], $client['location'] ?? '');
-                        ?>
-                        
+                        <!-- Get Directions Button -->
                         <a href="<?php echo htmlspecialchars($directions_url); ?>" 
                            target="_blank" 
                            class="directions-btn">
@@ -931,14 +1013,20 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                             </p>
                         </div>
                         <?php endif; ?>
+                        
+                        <!-- Show the original embed URL (for reference) -->
+                        <div style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.1); border-radius: 5px; font-size: 12px; word-break: break-all;">
+                            <i class="bi bi-link-45deg me-2"></i>
+                            <strong>Map Source:</strong> <?php echo htmlspecialchars(substr($client['url'], 0, 100)); ?>...
+                        </div>
                     </div>
                 </div>
             </div>
             <?php endif; ?>
         </div>
         
-        <!-- Footer -->
-        <div class="document-footer">
+        <!-- Footer (remains the same) -->
+        <!-- <div class="document-footer">
             <div class="footer-content">
                 <div class="footer-logo">
                     <i class="bi bi-person-circle"></i>
@@ -950,8 +1038,6 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                     <p>© <?php echo date('Y'); ?> All rights reserved</p>
                 </div>
             </div>
-            
-            <!-- Print button -->
             <div class="no-print">
                 <button onclick="window.print()" class="print-btn">
                     <i class="bi bi-printer"></i>
@@ -962,7 +1048,7 @@ $base_url = (isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? "https" : 
                     Use "Save as PDF" option in print dialog for digital copy
                 </p>
             </div>
-        </div>
+        </div> -->
     </div>
     
     <script>

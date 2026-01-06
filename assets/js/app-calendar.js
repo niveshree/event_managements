@@ -793,9 +793,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 </div>
                 <h5 class="text-muted">No Events</h5>
                 <p class="text-muted">No events scheduled for this date.</p>
-                <button class="btn btn-primary mt-3" onclick="addEventForDate('${dateString}')">
-                  <i class="bi bi-plus-circle me-1"></i> Add Event
-                </button>
+                <div class="border-bottom p-4 my-sm-0 mb-3">
+                    <a href="event-add.php"
+                      class="btn btn-primary w-100 d-flex align-items-center justify-content-center"
+                      style="background: linear-gradient(270deg, rgb(242 136 150) -10%, var(--bs-primary) 100%);">
+                        <i class="bx bx-plus me-1"></i>
+                        <span class="d-none d-sm-inline">Add New Event</span>
+                    </a>      
+                </div>
+
               </div>
             `;
             return;
